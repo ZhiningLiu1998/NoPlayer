@@ -11,7 +11,7 @@
         WindowStartupLocation="CenterScreen"
         DragDrop.AllowDrop="True">
   <Window.Resources>
-    <!-- Media sliders: 4 px track, accent value, thumb only while hovered, focused or dragged.
+    <!-- Media sliders: 4 px track, accent value, thumb while hovered, focused or dragged, and always with the glass.
          NoPlayer is dark only; the aliases sit in the Dark dictionary so they resolve to the
          shared dark tokens. -->
     <ResourceDictionary>
@@ -28,6 +28,7 @@
           <StaticResource x:Key="SliderThumbBackground" ResourceKey="ThumbBrush" />
           <StaticResource x:Key="SliderThumbBackgroundPointerOver" ResourceKey="ThumbBrush" />
           <StaticResource x:Key="SliderThumbBackgroundPressed" ResourceKey="ThumbBrush" />
+          <SolidColorBrush x:Key="GlassTrackBrush" Color="#8CFFFFFF" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
       <GridLength x:Key="SliderPreContentMargin">*</GridLength>
@@ -58,6 +59,15 @@
     </Style>
     <Style Selector="Slider.media /template/ RepeatButton#PART_IncreaseButton">
       <Setter Property="Margin" Value="-8,0,0,0" />
+    </Style>
+    <!-- Glass: the unplayed track lightens the layer under it, so it stays clear over a light or a dark desktop. Set on
+         the part, not the slider, so the theme's hover and press states keep it. Over a light desktop the track is then
+         close in tone to the value, so the thumb stays shown to mark the position. -->
+    <Style Selector=":is(Window).glass Slider.media /template/ RepeatButton#PART_IncreaseButton">
+      <Setter Property="Background" Value="{DynamicResource GlassTrackBrush}" />
+    </Style>
+    <Style Selector=":is(Window).glass Slider.media /template/ Thumb">
+      <Setter Property="Opacity" Value="1" />
     </Style>
     <Style Selector="Slider.media /template/ RepeatButton /template/ Border#TrackBackground">
       <Setter Property="CornerRadius" Value="2" />

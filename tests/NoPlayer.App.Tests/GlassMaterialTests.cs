@@ -1,17 +1,107 @@
 using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless.XUnit;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using No.Appearance;
+using NoPlayer.Core;
 using Xunit;
 
 namespace NoPlayer.App.Tests;
 
 public sealed class GlassMaterialTests
 {
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void MediaTracksRemainVisibleOverBrightAndDarkDesktops(bool liquid)
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "NoPlayer glass tracks " + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        var policy = new Policy();
+        var engine = new FakePlayerEngine();
+        var window = new MainWindow(engine, new PlaybackHistory(Path.Combine(directory, "history.json")),
+            backdropPolicy: policy);
+        try
+        {
+            window.RequestedThemeVariant = ThemeVariant.Dark;
+            window.Show();
+            var path = Path.Combine(directory, "sample.mp4");
+            File.WriteAllText(path, "The injected player does not decode this file.");
+            window.OpenFiles([path]);
+            engine.Update(engine.Snapshot with
+            {
+                IsPlaying = true, DurationMs = 120_000, PositionMs = 30_000, Volume = 25
+            });
+            window.Backdrop.Style = liquid ? GlassStyle.Liquid : GlassStyle.Frosted;
+            window.Backdrop.SetIntensity(0, save: false);
+            Dispatcher.UIThread.RunJobs();
+            var sliders = new[] { window.FindControl<Slider>("SeekSlider")!, window.FindControl<Slider>("VolumeSlider")! };
+            Color TrackColor(Slider slider)
+            {
+                Assert.True(slider.IsEnabled);
+                var increase = Assert.Single(slider.GetVisualDescendants().OfType<RepeatButton>(),
+                    control => control.Name == "PART_IncreaseButton");
+                var track = Assert.Single(increase.GetVisualDescendants().OfType<Border>(),
+                    control => control.Name == "TrackBackground");
+                return Assert.IsAssignableFrom<ISolidColorBrush>(track.Background).Color;
+            }
+            var original = sliders.Select(TrackColor).ToArray();
+            Thumb PositionMarker(Slider slider) => Assert.Single(slider.GetVisualDescendants().OfType<Thumb>());
+            var originalMarkerOpacity = sliders.Select(slider => PositionMarker(slider).Opacity).ToArray();
+            foreach (var strength in new[] { 50, 100 })
+            {
+                window.Backdrop.SetIntensity(strength, save: false);
+                var callback = typeof(TopLevel).GetMethod("HandleTransparencyLevelChanged",
+                    BindingFlags.Instance | BindingFlags.NonPublic)!;
+                callback.Invoke(window, [WindowTransparencyLevel.AcrylicBlur]);
+                Dispatcher.UIThread.RunJobs();
+                window.UpdateLayout();
+                Assert.True(window.Backdrop.IsActive);
+                foreach (var slider in sliders)
+                {
+                    var marker = PositionMarker(slider);
+                    Assert.Equal(1, marker.Opacity);
+                    var track = slider.GetVisualDescendants().OfType<Border>()
+                        .First(control => control.Name == "TrackBackground");
+                    Assert.True(marker.Bounds.Height >= track.Bounds.Height + 4,
+                        "The position marker should extend beyond the rail without hover or focus.");
+                }
+                var layers = liquid
+                    ? Assert.IsAssignableFrom<IGradientBrush>(window.Resources["GlassPaneBrush"])
+                        .GradientStops.Select(stop => stop.Color).ToArray()
+                    : [Solid(window, "GlassBaseBrush")];
+                foreach (var desktop in new[] { Colors.Black, Colors.White })
+                    foreach (var layer in layers)
+                    {
+                        var background = Over(layer, desktop);
+                        foreach (var slider in sliders)
+                        {
+                            Legible(Over(TrackColor(slider), background), background, 3, slider.Name + " unplayed track");
+                            var marker = Assert.IsAssignableFrom<ISolidColorBrush>(PositionMarker(slider).Background).Color;
+                            Legible(Over(marker, background), background, 3, slider.Name + " position");
+                        }
+                    }
+            }
+            policy.Availability = BackdropAvailability.TransparencyOff;
+            window.Backdrop.Refresh();
+            Dispatcher.UIThread.RunJobs();
+            Assert.False(window.Backdrop.IsActive);
+            Assert.Equal(original, sliders.Select(TrackColor));
+            Assert.Equal(originalMarkerOpacity, sliders.Select(slider => PositionMarker(slider).Opacity));
+        }
+        finally
+        {
+            window.Close();
+            Dispatcher.UIThread.RunJobs();
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
     [AvaloniaTheory]
     [InlineData(false, false)]
     [InlineData(false, true)]
