@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="256" height="256">
+<title>NoPlayer</title>
+<!-- Windows, 48 px and below: the simple glyph alone, fitted to the pixel grid of each size. -->
+<defs><linearGradient id="w-noplayer-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A88BFF"/><stop offset="1" stop-color="#7B5CCB"/></linearGradient></defs>
+<path d="M10.2522 18.5113L18.6174 13.9896A2.2609 2.2609 0 0 0 18.6174 10.0104L10.2522 5.4887A2.2609 2.2609 0 0 0 6.9148 7.4783L6.9148 16.5217A2.2609 2.2609 0 0 0 10.2522 18.5113Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5217"/>
+<path d="M24 12A12 12 0 1 1 0 12A12 12 0 1 1 24 12ZM10.2522 18.5113L18.6174 13.9896A2.2609 2.2609 0 0 0 18.6174 10.0104L10.2522 5.4887A2.2609 2.2609 0 0 0 6.9148 7.4783L6.9148 16.5217A2.2609 2.2609 0 0 0 10.2522 18.5113Z" fill="url(#w-noplayer-g)"/>
+</svg>

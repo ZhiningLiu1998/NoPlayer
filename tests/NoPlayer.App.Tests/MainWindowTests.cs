@@ -934,7 +934,7 @@ public sealed partial class MainWindowTests
             Assert.Equal(1, BitConverter.ToUInt16(bytes, 2));
             var count = BitConverter.ToUInt16(bytes, 4);
             var sizes = Enumerable.Range(0, count).Select(i => bytes[6 + 16 * i] == 0 ? 256 : bytes[6 + 16 * i]).ToArray();
-            Assert.Equal([16, 20, 22, 24, 28, 32, 33, 40, 44, 48, 64, 256], sizes.Order());
+            Assert.Equal([16, 20, 22, 24, 28, 30, 32, 33, 36, 40, 44, 48, 64, 256], sizes.Order());
             // Images take the frame drawn for their size on the screen: the brand row at 125 %, and past 64 px the 256.
             Assert.Equal(new PixelSize(28, 28), AppIcons.Assets.GetBitmap(style, 22, 1.25).PixelSize);
             Assert.Equal(new PixelSize(256, 256), AppIcons.Assets.GetBitmap(style, 40, 2).PixelSize);

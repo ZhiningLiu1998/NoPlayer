@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="256" height="256">
+<title>NoPlayer</title>
+<!-- Windows, above 48 px: the simple glyph alone with the brand's edge and light; no tile or shadow. -->
+<defs><linearGradient id="w-noplayer-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A88BFF"/><stop offset="1" stop-color="#7B5CCB"/></linearGradient><path id="w-noplayer-p" d="M24 12A12 12 0 1 1 0 12A12 12 0 1 1 24 12ZM10.2522 18.5113L18.6174 13.9896A2.2609 2.2609 0 0 0 18.6174 10.0104L10.2522 5.4887A2.2609 2.2609 0 0 0 6.9148 7.4783L6.9148 16.5217A2.2609 2.2609 0 0 0 10.2522 18.5113Z"/><clipPath id="w-noplayer-k"><use href="#w-noplayer-p"/></clipPath><filter id="w-noplayer-hi" x="-10%" y="-10%" width="120%" height="120%"><feOffset in="SourceAlpha" dy="0.6609" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out"/><feGaussianBlur stdDeviation="0.1739"/><feComposite in2="SourceAlpha" operator="in" result="e"/><feFlood flood-color="#FFFFFF" flood-opacity="0.8"/><feComposite in2="e" operator="in"/></filter><filter id="w-noplayer-lo" x="-10%" y="-10%" width="120%" height="120%"><feOffset in="SourceAlpha" dy="-0.5217" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out"/><feGaussianBlur stdDeviation="0.1739"/><feComposite in2="SourceAlpha" operator="in" result="e"/><feFlood flood-color="#FFFFFF" flood-opacity="0.45"/><feComposite in2="e" operator="in"/></filter></defs>
+<path d="M10.2522 18.5113L18.6174 13.9896A2.2609 2.2609 0 0 0 18.6174 10.0104L10.2522 5.4887A2.2609 2.2609 0 0 0 6.9148 7.4783L6.9148 16.5217A2.2609 2.2609 0 0 0 10.2522 18.5113Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5217"/>
+<use href="#w-noplayer-p" fill="url(#w-noplayer-g)"/>
+<use href="#w-noplayer-p" fill="none" stroke="#836CC7" stroke-opacity="0.2" stroke-width="0.6261" clip-path="url(#w-noplayer-k)"/>
+<use href="#w-noplayer-p" filter="url(#w-noplayer-hi)"/>
+<use href="#w-noplayer-p" filter="url(#w-noplayer-lo)"/>
+</svg>
