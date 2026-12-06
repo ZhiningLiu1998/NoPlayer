@@ -96,16 +96,34 @@
       <Setter Property="Padding" Value="16,6,10,6" />
     </Style>
     <!-- The brand row, the control bar and the playlist are one chrome around the video, parted from it by their
-         fill alone. Set by style, not locally, so the frosted and drop states below can replace them. -->
+         fill alone. Set by style, not locally, so the glass and drop states below can replace them. -->
     <Style Selector="Border#BrandRow, Border#TransportBar, Border#PlaylistPanel">
       <Setter Property="Background" Value="{DynamicResource SurfaceBaseBrush}" />
     </Style>
-    <Style Selector=":is(Window).glass Border#BrandRow, :is(Window).glass Border#TransportBar, :is(Window).glass Border#PlaylistPanel">
+    <!-- Glass: the control bar and the playlist take the sheet, dense enough for their text over any desktop; the brand
+         row takes it behind the app's name and clears past it. -->
+    <Style Selector=":is(Window).glass Border#TransportBar, :is(Window).glass Border#PlaylistPanel">
       <Setter Property="Background" Value="{DynamicResource GlassBaseBrush}" />
     </Style>
-    <!-- Liquid glass: the control bar and the playlist float as rounded panes over the chrome's solid ground
-         (LiquidField), which also takes the brand row; only the panes show the glass, with a light edge while it
-         shows. Full screen keeps its flush strip. -->
+    <Style Selector=":is(Window).glass Border#BrandRow">
+      <Setter Property="Background" Value="{DynamicResource GlassTitleBrush}" />
+    </Style>
+    <!-- With no video the canvas is content over the glass; a video keeps it black. -->
+    <Style Selector="Panel#VideoArea">
+      <Setter Property="Background" Value="{DynamicResource SurfaceContentBrush}" />
+    </Style>
+    <Style Selector=":is(Window).glass Panel#VideoArea.idle">
+      <Setter Property="Background" Value="{DynamicResource GlassContentBrush}" />
+    </Style>
+    <!-- Liquid glass: the control bar and the playlist float as rounded panes over the ground (LiquidField), solid
+         without the glass and its clearest layer with it; with the glass the panes take their own layer and a light
+         edge. Full screen keeps its flush strip. -->
+    <Style Selector="a|GlassField#LiquidField">
+      <Setter Property="Fill" Value="{DynamicResource SurfaceBaseBrush}" />
+    </Style>
+    <Style Selector=":is(Window).glass a|GlassField#LiquidField">
+      <Setter Property="Fill" Value="{DynamicResource GlassGroundBrush}" />
+    </Style>
     <Style Selector=":is(Window).liquid Grid#Root:not(.fullscreen) Border#TransportBar">
       <Setter Property="Margin" Value="8,0,8,8" />
       <Setter Property="CornerRadius" Value="12" />
@@ -119,11 +137,9 @@
       <Setter Property="BorderBrush" Value="Transparent" />
       <Setter Property="ClipToBounds" Value="True" />
     </Style>
-    <Style Selector=":is(Window).liquid.glass Border#TransportBar, :is(Window).liquid.glass Border#PlaylistPanel">
+    <Style Selector=":is(Window).liquid.glass Grid#Root:not(.fullscreen) Border#TransportBar, :is(Window).liquid.glass Border#PlaylistPanel">
+      <Setter Property="Background" Value="{DynamicResource GlassPaneBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource GlassRimBrush}" />
-    </Style>
-    <Style Selector=":is(Window).liquid Border#BrandRow">
-      <Setter Property="Background" Value="{DynamicResource SurfaceBaseBrush}" />
     </Style>
     <Style Selector=":is(Window).liquid Grid#Root.fullscreen a|GlassField">
       <Setter Property="IsVisible" Value="False" />
@@ -255,8 +271,9 @@
   </Window.Styles>
 
   <Grid x:Name="Root" RowDefinitions="Auto,Auto,*,Auto">
-    <!-- Liquid glass only: the solid ground under everything, open where the control bar and the playlist float. -->
-    <a:GlassField x:Name="LiquidField" Grid.RowSpan="4" Fill="{DynamicResource SurfaceBaseBrush}" />
+    <!-- Liquid glass only: the ground under everything, open where the control bar and the playlist float and where the
+         brand row and the video draw their own layers. -->
+    <a:GlassField x:Name="LiquidField" Grid.RowSpan="4" />
     <Border x:Name="BrandRow" PointerPressed="OnBrandPointerPressed">
       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
         <Image x:Name="BrandIcon" Classes="brand" RenderOptions.BitmapInterpolationMode="HighQuality" />
@@ -265,7 +282,7 @@
     </Border>
 
     <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
-      <Panel x:Name="VideoArea" Background="{StaticResource SurfaceContentBrush}">
+      <Panel x:Name="VideoArea" Classes.idle="{Binding !#VideoView.IsVisible}">
         <c:PlayerVideoView x:Name="VideoView" IsVisible="False" AutomationProperties.Name="Video" />
         <StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
           <Button x:Name="OpenButton" Classes="primary" HorizontalAlignment="Center" Content="Open files…"

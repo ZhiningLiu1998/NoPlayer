@@ -143,6 +143,7 @@ public partial class MainWindow : Window
             FrostedGlassReason, GlassSaveError);
         // Liquid glass: the control bar and the playlist are the panes; the brand row stays on the solid ground.
         LiquidField.Panes = [TransportBar, PlaylistPanel];
+        LiquidField.Openings = [BrandRow, VideoArea];
         // Updates opens its own window: Settings closes first, then the row's other handlers run.
         UpdatesButton.Click += (_, _) => SettingsButton.Flyout?.Hide();
 
