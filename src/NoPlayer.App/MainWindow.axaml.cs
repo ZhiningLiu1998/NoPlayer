@@ -141,8 +141,9 @@ public partial class MainWindow : Window
         Backdrop = WindowBackdrop.Attach(this, "SurfaceBaseBrush", backdropSettings, backdropPolicy);
         Backdrop.BindControls(GlassFrostedChoice, GlassLiquidChoice, GlassStrengthSlider, GlassStrengthReading,
             FrostedGlassReason, GlassSaveError);
-        // Liquid glass: the control bar and the playlist are the panes; the brand row stays on the solid ground.
-        LiquidField.Panes = [TransportBar, PlaylistPanel];
+        // Liquid glass: the message bar, the playlist and the control bar are the panes; the brand row and the video
+        // draw their own layers.
+        LiquidField.Panes = [MessageBar, TransportBar, PlaylistPanel];
         LiquidField.Openings = [BrandRow, VideoArea];
         // Updates opens its own window: Settings closes first, then the row's other handlers run.
         UpdatesButton.Click += (_, _) => SettingsButton.Flyout?.Hide();
