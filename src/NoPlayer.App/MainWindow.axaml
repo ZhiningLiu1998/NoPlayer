@@ -2,7 +2,6 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:app="using:NoPlayer.App"
         xmlns:c="using:NoPlayer.App.Controls"
-        xmlns:a="using:No.Appearance"
         x:Class="NoPlayer.App.MainWindow"
         Title="NoPlayer"
         Classes="brandRow"
@@ -60,7 +59,7 @@
     <Style Selector="Slider.media /template/ RepeatButton#PART_IncreaseButton">
       <Setter Property="Margin" Value="-8,0,0,0" />
     </Style>
-    <!-- Glass: the unplayed track lightens the layer under it, so it stays clear over a light or a dark desktop. Set on
+    <!-- Glass: the unplayed track lightens the surface under it, so it stays clear over a light or a dark desktop. Set on
          the part, not the slider, so the theme's hover and press states keep it. Over a light desktop the track is then
          close in tone to the value, so the thumb stays shown to mark the position. -->
     <Style Selector=":is(Window).glass Slider.media /template/ RepeatButton#PART_IncreaseButton">
@@ -93,11 +92,10 @@
       <Setter Property="Margin" Value="0,0,4,0" />
     </Style>
 
-    <!-- Set by style, not locally, so the error, narrow and liquid states below can replace them. The message glyph and
-         the dismiss glyph sit on the window edge, as the control bar's outer glyphs. -->
+    <!-- Set by style, not locally, so the error and narrow states below can replace them. The message glyph and the
+         dismiss glyph sit on the window edge, as the control bar's outer glyphs. -->
     <Style Selector="Border#MessageBar">
       <Setter Property="Padding" Value="16,6,12,6" />
-      <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBrush}" />
     </Style>
     <Style Selector="Border#MessageBar c|Icon#MessageIcon">
       <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
@@ -105,74 +103,18 @@
     <Style Selector="Grid#Root.narrow Border#MessageBar">
       <Setter Property="Padding" Value="12,6,8,6" />
     </Style>
-    <!-- The brand row, the control bar and the playlist are one chrome around the video, parted from it by their
-         fill alone. Set by style, not locally, so the glass and drop states below can replace them. -->
-    <Style Selector="Border#BrandRow, Border#TransportBar, Border#PlaylistPanel">
-      <Setter Property="Background" Value="{DynamicResource SurfaceBaseBrush}" />
+    <!-- The brand row, the message bar, the control bar and the playlist sit on the window's one surface around the
+         video, without fills or edges of their own: transparent, so they still take the pointer. Set by style, not
+         locally, so the drop state below can replace them. -->
+    <Style Selector="Border#BrandRow, Border#MessageBar, Border#TransportBar, Border#PlaylistPanel">
+      <Setter Property="Background" Value="Transparent" />
     </Style>
-    <!-- Glass: the control bar and the playlist take the sheet, dense enough for their text over any desktop; the brand
-         row takes it behind the app's name and clears past it. -->
-    <Style Selector=":is(Window).glass Border#TransportBar, :is(Window).glass Border#PlaylistPanel">
-      <Setter Property="Background" Value="{DynamicResource GlassBaseBrush}" />
-    </Style>
-    <Style Selector=":is(Window).glass Border#BrandRow">
-      <Setter Property="Background" Value="{DynamicResource GlassTitleBrush}" />
-    </Style>
-    <!-- With no video the canvas is content over the glass; a video keeps it black. -->
+    <!-- A video has the black canvas; with none, the canvas is the surface too. -->
     <Style Selector="Panel#VideoArea">
       <Setter Property="Background" Value="{DynamicResource SurfaceContentBrush}" />
     </Style>
-    <Style Selector=":is(Window).glass Panel#VideoArea.idle">
-      <Setter Property="Background" Value="{DynamicResource GlassContentBrush}" />
-    </Style>
-    <!-- Liquid glass: the window's ground is the video canvas (LiquidField: black, or content over the glass while no
-         video is open), and the message bar, the playlist and the control bar float on it as panes, 8 from the window's
-         edges, the video and each other (4 in narrow windows), with radius 10 and one line just outside (LiquidField
-         draws it). The video keeps the same distance, so the picture never meets a pane. Inside the panes the content
-         keeps its window edge. The brand row stays flush on the ground. Full screen and the mini player stay flush. -->
-    <Style Selector="a|GlassField#LiquidField">
-      <Setter Property="Fill" Value="{DynamicResource SurfaceContentBrush}" />
-    </Style>
-    <Style Selector=":is(Window).glass a|GlassField#LiquidField.idle">
-      <Setter Property="Fill" Value="{DynamicResource GlassContentBrush}" />
-    </Style>
-    <Style Selector=":is(Window).liquid:not(.glass) Border#BrandRow">
-      <Setter Property="Background" Value="{DynamicResource SurfaceContentBrush}" />
-    </Style>
-    <Style Selector=":is(Window).liquid Grid#Root:not(.fullscreen):not(.compact) Panel#VideoArea">
-      <Setter Property="Margin" Value="8" />
-    </Style>
-    <Style Selector=":is(Window).liquid Grid#Root:not(.fullscreen):not(.compact) Border#MessageBar">
-      <Setter Property="Margin" Value="8,8,8,0" />
-      <Setter Property="Padding" Value="8,6,4,6" />
-      <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadius}" />
-    </Style>
-    <Style Selector=":is(Window).liquid Grid#Root:not(.fullscreen):not(.compact) Border#TransportBar">
-      <Setter Property="Margin" Value="8,0,8,8" />
-      <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadius}" />
-    </Style>
-    <Style Selector=":is(Window).liquid Grid#Root:not(.fullscreen):not(.compact) Border#PlaylistPanel">
-      <Setter Property="Margin" Value="0,8,8,8" />
-      <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadius}" />
-      <Setter Property="ClipToBounds" Value="True" />
-    </Style>
-    <Style Selector=":is(Window).liquid Grid#Root.narrow:not(.fullscreen):not(.compact) Panel#VideoArea">
-      <Setter Property="Margin" Value="4" />
-    </Style>
-    <Style Selector=":is(Window).liquid Grid#Root.narrow:not(.fullscreen):not(.compact) Border#MessageBar">
-      <Setter Property="Margin" Value="4,4,4,0" />
-    </Style>
-    <Style Selector=":is(Window).liquid Grid#Root.narrow:not(.fullscreen):not(.compact) Border#TransportBar">
-      <Setter Property="Margin" Value="4,0,4,4" />
-    </Style>
-    <Style Selector=":is(Window).liquid Grid#Root.narrow:not(.fullscreen):not(.compact) Border#PlaylistPanel">
-      <Setter Property="Margin" Value="0,4,4,4" />
-    </Style>
-    <Style Selector=":is(Window).liquid.glass Grid#Root:not(.fullscreen) Border#TransportBar, :is(Window).liquid.glass Border#PlaylistPanel">
-      <Setter Property="Background" Value="{DynamicResource GlassPaneBrush}" />
-    </Style>
-    <Style Selector=":is(Window).liquid Grid#Root.fullscreen a|GlassField, :is(Window).liquid Grid#Root.compact a|GlassField">
-      <Setter Property="IsVisible" Value="False" />
+    <Style Selector="Panel#VideoArea.idle">
+      <Setter Property="Background" Value="Transparent" />
     </Style>
     <!-- The brand on a line of its own under the title bar; its icon sits on the window edge, as the outer glyphs of the
          message bar and the control bar. -->
@@ -189,8 +131,8 @@
     <Style Selector="Border#PlaylistPanel TextBlock.caption">
       <Setter Property="Foreground" Value="{DynamicResource ChromeSecondaryBrush}" />
     </Style>
-    <!-- The playlist's text starts 16 inside it (12 narrow) and its last glyph ends on the window edge; in the liquid
-         pane, 8 inside, with the rows' highlight 4 from the pane's edge. -->
+    <!-- The playlist's text starts 16 inside it (12 narrow) and its last glyph ends on the window edge. Its title row is
+         no column header and draws no line, and nor does its end over the control bar. -->
     <Style Selector="Grid.playlistHeader">
       <Setter Property="Margin" Value="16,0,12,0" />
     </Style>
@@ -208,15 +150,6 @@
     </Style>
     <Style Selector="Grid#Root.narrow TextBlock#PlaylistEmptyText">
       <Setter Property="Margin" Value="12,4" />
-    </Style>
-    <Style Selector=":is(Window).liquid Grid#Root:not(.fullscreen):not(.compact) Grid.playlistHeader">
-      <Setter Property="Margin" Value="8,0,4,0" />
-    </Style>
-    <Style Selector=":is(Window).liquid Grid#Root:not(.fullscreen):not(.compact) ListBox#PlaylistList">
-      <Setter Property="Padding" Value="4,0,4,4" />
-    </Style>
-    <Style Selector=":is(Window).liquid Grid#Root:not(.fullscreen):not(.compact) TextBlock#PlaylistEmptyText">
-      <Setter Property="Margin" Value="8,4" />
     </Style>
     <!-- Shuffle and repeat are small toggles beside the playlist's small buttons. At its narrowest the playlist leaves out
          the count, which the list itself shows. -->
@@ -255,9 +188,6 @@
       <Setter Property="CornerRadius" Value="{StaticResource ItemCornerRadius}" />
       <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
     </Style>
-    <Style Selector=":is(Window).liquid Grid#Root:not(.fullscreen):not(.compact) ListBox#PlaylistList ListBoxItem">
-      <Setter Property="Padding" Value="4,0" />
-    </Style>
     <Style Selector="ListBox#PlaylistList ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
@@ -272,6 +202,13 @@
     <!-- Hover does not cover the selection. -->
     <Style Selector="ListBox#PlaylistList ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+    </Style>
+    <!-- The current item's glyph: the accent; on glass, the one drawn for it. -->
+    <Style Selector="c|Icon.nowPlaying">
+      <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector=":is(Window).glass c|Icon.nowPlaying">
+      <Setter Property="Foreground" Value="{DynamicResource GlassAccentBrush}" />
     </Style>
 
     <!-- Control bar spacing is set by style, not locally, so the narrow values below apply. The times and the outer
@@ -290,13 +227,6 @@
     <!-- Narrow windows: tighter margins and buttons; the volume slider yields to mute and arrow keys. -->
     <Style Selector="Grid#Root.narrow Grid#TransportControls">
       <Setter Property="Margin" Value="8,2,8,4" />
-    </Style>
-    <!-- In the floating pane the controls keep their place on the window. -->
-    <Style Selector=":is(Window).liquid Grid#Root:not(.fullscreen):not(.compact) Grid#TransportControls">
-      <Setter Property="Margin" Value="2,2,2,8" />
-    </Style>
-    <Style Selector=":is(Window).liquid Grid#Root.narrow:not(.fullscreen):not(.compact) Grid#TransportControls">
-      <Setter Property="Margin" Value="4,2,4,4" />
     </Style>
     <Style Selector="Grid#Root.narrow Button.icon, Grid#Root.narrow ToggleButton.icon">
       <Setter Property="Width" Value="28" />
@@ -336,9 +266,6 @@
   </Window.Styles>
 
   <Grid x:Name="Root" RowDefinitions="Auto,Auto,*,Auto">
-    <!-- Liquid glass only: the ground under everything, open where the message bar, the playlist and the control bar
-         float and where the brand row and the video draw their own layers. -->
-    <a:GlassField x:Name="LiquidField" Grid.RowSpan="4" Classes.idle="{Binding !#VideoView.IsVisible}" />
     <Border x:Name="BrandRow" PointerPressed="OnBrandPointerPressed">
       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
         <Image x:Name="BrandIcon" Classes="brand" RenderOptions.BitmapInterpolationMode="HighQuality" />
@@ -397,9 +324,8 @@
                 <DataTemplate x:DataType="app:PlaylistEntry">
                   <Grid ColumnDefinitions="*,Auto" ToolTip.Tip="{Binding Path}">
                     <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                    <c:Icon Grid.Column="1" FillData="{StaticResource IconNowPlaying}" Width="14" Height="14"
-                            DesignSize="14" Margin="8,0,0,0" IsVisible="{Binding IsCurrent}"
-                            Foreground="{DynamicResource AccentBrush}" />
+                    <c:Icon Grid.Column="1" Classes="nowPlaying" FillData="{StaticResource IconNowPlaying}" Width="14"
+                            Height="14" DesignSize="14" Margin="8,0,0,0" IsVisible="{Binding IsCurrent}" />
                   </Grid>
                 </DataTemplate>
               </ListBox.ItemTemplate>

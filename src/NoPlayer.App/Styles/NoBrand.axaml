@@ -4,7 +4,4 @@
        accent it replaced, so every contrast stays as before (docs/DESIGN.md, "Color"). -->
   <Color x:Key="BrandAccentLight">#615193</Color>
   <Color x:Key="BrandAccentDark">#B0A4DF</Color>
-  <!-- The accent mixed into the content base, 32 % in light and 34 % in dark. -->
-  <Color x:Key="BrandSelectionLight">#C4BED4</Color>
-  <Color x:Key="BrandSelectionDark">#504C60</Color>
 </ResourceDictionary>

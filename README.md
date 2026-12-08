@@ -19,12 +19,11 @@ It plays local files. There are no accounts, telemetry or ads.
   `%LOCALAPPDATA%\NoPlayer\history.json`.
 - Full screen, where the controls hide while a video plays and return when the pointer moves in the
   window, and a mini player that stays on top of other windows.
-- Glass on Windows 11 with a hardware graphics adapter: the top row, control bar and playlist can show
-  a blurred view of what is behind the window, and so can the video area while no file is open; a video
-  stays on black. The top row past the name is the clearest; where there is text, the glass keeps it
-  readable over any desktop. In **Settings** (the gear in the control bar), **Glass** is Frosted (the
-  default) or Liquid, where the control bar, playlist and messages float as rounded panes over the
-  video canvas, and **Strength** runs from Off (0) to 100, the default. G turns the glass off and back on.
+- Glass on Windows 11 with a hardware graphics adapter: the window can show a blurred view of what is
+  behind it through one even layer that keeps text readable over any desktop; a video stays on black.
+  In **Settings** (the gear in the control bar), **Glass** is Frosted (the default) or Liquid, which
+  makes the buttons round, and **Strength** runs from Off (0) to 100, the default. G turns the glass off
+  and back on.
   An earlier choice to turn it off, or a saved strength, is kept. Full screen is always solid. In high
   contrast, with energy saver, in a remote session, when Windows transparency effects are off, and without
   a hardware graphics adapter, the window stays solid, Strength is disabled and Settings says why.

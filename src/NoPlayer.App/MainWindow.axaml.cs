@@ -141,10 +141,6 @@ public partial class MainWindow : Window
         Backdrop = WindowBackdrop.Attach(this, "SurfaceBaseBrush", backdropSettings, backdropPolicy);
         Backdrop.BindControls(GlassFrostedChoice, GlassLiquidChoice, GlassStrengthSlider, GlassStrengthReading,
             FrostedGlassReason, GlassSaveError);
-        // Liquid glass: the message bar, the playlist and the control bar are the panes; the brand row and the video
-        // draw their own layers.
-        LiquidField.Panes = [MessageBar, TransportBar, PlaylistPanel];
-        LiquidField.Openings = [BrandRow, VideoArea];
         // Updates opens its own window: Settings closes first, then the row's other handlers run.
         UpdatesButton.Click += (_, _) => SettingsButton.Flyout?.Hide();
 
@@ -847,7 +843,9 @@ public partial class MainWindow : Window
         _dialogOpen = true;
         try
         {
-            await new ShortcutsWindow(Backdrop.Availability != BackdropAvailability.Unsupported) { Icon = Icon }.ShowDialog(this);
+            var shortcuts = new ShortcutsWindow(Backdrop.Availability != BackdropAvailability.Unsupported) { Icon = Icon };
+            Backdrop.ShareStyle(shortcuts);
+            await shortcuts.ShowDialog(this);
         }
         finally
         {

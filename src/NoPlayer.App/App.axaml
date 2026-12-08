@@ -111,6 +111,9 @@
     <Style Selector="Button.icon.value.changed /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
     </Style>
+    <Style Selector=":is(Window).glass Button.icon.value.changed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource GlassAccentBrush}" />
+    </Style>
 
     <!-- Menus: a checkmark for the current choice and dimmed section titles. -->
     <Style Selector="MenuItem:checked:radio /template/ ContentControl#PART_ToggleIconPresenter">
