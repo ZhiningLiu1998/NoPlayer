@@ -24,9 +24,10 @@
     </Style>
   </Window.Styles>
   <DockPanel Margin="24">
-    <!-- 24 below the last group, which keeps its own 16. -->
+    <!-- 24 below the last group, which keeps its own 16. A text button: its text, not its hover shape, ends on the
+         content edge. -->
     <Button x:Name="CloseButton" DockPanel.Dock="Bottom" Classes="push" Content="Close"
-            HorizontalAlignment="Right" Margin="0,8,0,0" IsDefault="True" IsCancel="True" Click="OnCloseClick" />
+            HorizontalAlignment="Right" Margin="0,8,-10,0" IsDefault="True" IsCancel="True" Click="OnCloseClick" />
     <Grid ColumnDefinitions="*,32,*">
       <ItemsControl x:Name="LeftGroups" />
       <ItemsControl x:Name="RightGroups" Grid.Column="2" />

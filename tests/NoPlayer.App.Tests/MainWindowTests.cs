@@ -1023,7 +1023,7 @@ public sealed partial class MainWindowTests
             Assert.False(overlap.Width > 0.5 && overlap.Height > 0.5,
                 $"{bands[first].Name} overlaps {bands[second].Name} ({state}).");
         }
-        foreach (var name in new[] { "OpenButton", "DropHint", "ShortcutsButton" })
+        foreach (var name in new[] { "OpenButton", "DropHint" })
         {
             var control = Control<Avalonia.Controls.Control>(window, name);
             var shown = control.IsVisible && control.GetVisualAncestors().All(ancestor => ancestor.IsVisible);

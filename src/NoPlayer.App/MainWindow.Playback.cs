@@ -17,7 +17,6 @@ public partial class MainWindow
 {
     private const long DelayStepMs = 50;
     private const long MaxDelayMs = 60_000;
-    private const double SlimPlaylistWidth = 230;
 
     private bool _keyboardInput;
     private double _videoWheel;

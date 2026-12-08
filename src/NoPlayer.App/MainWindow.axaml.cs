@@ -129,6 +129,7 @@ public partial class MainWindow : Window
         IconStyle = iconSettings?.Load() ?? AppIconStyle.Simple;
         ShowIconStyle();
         BindIconChoices();
+        InitializeTaskbarIcons();
         // Runs after WindowCorners' own handler, so the icon it shows in an app-drawn title bar stays hidden.
         TemplateApplied += (_, e) =>
         {
@@ -204,6 +205,9 @@ public partial class MainWindow : Window
     // MainWindow.Updates.cs implements it. The injectable constructor calls it with its argument, and the production
     // constructor once more with the real service.
     partial void InitializeUpdates(IAppUpdateService? updates);
+
+    // MainWindow.Taskbar.cs implements it: the taskbar's icons for the window's icon, once that is set.
+    partial void InitializeTaskbarIcons();
 
     /// <summary>Replaces the playlist with the given files and folders and plays the first file.</summary>
     public void OpenFiles(IEnumerable<string> paths)
@@ -673,7 +677,6 @@ public partial class MainWindow : Window
         if (focused && !PlaylistList.IsKeyboardFocusWithin)
             (PlaylistList.ContainerFromIndex(index) ?? PlaylistList).Focus(NavigationMethod.Directional);
 
-        PlaylistCount.Text = _playlist.Count == 0 ? string.Empty : _playlist.Count.ToString(CultureInfo.CurrentCulture);
         PlaylistEmptyText.IsVisible = _playlist.Count == 0;
         UpdateState();
     }
@@ -1045,7 +1048,6 @@ public partial class MainWindow : Window
     {
         Root.Classes.Set("narrow", ClientSize.Width < NarrowWidth);
         PlaylistPanel.Width = Math.Round(Math.Clamp(ClientSize.Width * 0.28, 200, 300));
-        Root.Classes.Set("slimPlaylist", PlaylistPanel.Width < SlimPlaylistWidth);
     }
 
     private bool CanCollapseControls() =>
