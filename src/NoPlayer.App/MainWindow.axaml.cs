@@ -104,14 +104,14 @@ public partial class MainWindow : Window
         InitializeUpdates(AppUpdateService.CreateDefault("NoPlayer"));
     }
 
-    /// <summary>The frosted window backdrop and its switch state.</summary>
+    /// <summary>The window backdrop: Glass mode and whether it is in effect.</summary>
     public WindowBackdrop Backdrop { get; }
 
     /// <summary>The icon the window, the taskbar and the brand row show.</summary>
     public AppIconStyle IconStyle { get; private set; }
 
-    /// <param name="backdropSettings">Where the frosted-glass choice is kept; null keeps it in memory only.</param>
-    /// <param name="backdropPolicy">System settings that allow the frost; null reads the operating system.</param>
+    /// <param name="backdropSettings">Where the Glass mode choice is kept; null keeps it in memory only.</param>
+    /// <param name="backdropPolicy">System settings that allow Glass mode; null reads the operating system.</param>
     /// <param name="iconSettings">Where the icon choice is kept; null keeps it in memory only.</param>
     /// <param name="updates">The update service; null hides Updates.</param>
     /// <param name="playbackSettings">Where volume, mute, repeat and shuffle are kept; null keeps them in memory only.</param>
@@ -140,8 +140,7 @@ public partial class MainWindow : Window
             ShowFrameTitle();
         };
         Backdrop = WindowBackdrop.Attach(this, "SurfaceBaseBrush", backdropSettings, backdropPolicy);
-        Backdrop.BindControls(GlassFrostedChoice, GlassLiquidChoice, GlassStrengthSlider, GlassStrengthReading,
-            FrostedGlassReason, GlassSaveError);
+        Backdrop.BindChoices(NormalModeChoice, GlassModeChoice, GlassModeReason, GlassSaveError);
         // Updates opens its own window: Settings closes first, then the row's other handlers run.
         UpdatesButton.Click += (_, _) => SettingsButton.Flyout?.Hide();
 
@@ -847,7 +846,6 @@ public partial class MainWindow : Window
         try
         {
             var shortcuts = new ShortcutsWindow(Backdrop.Availability != BackdropAvailability.Unsupported) { Icon = Icon };
-            Backdrop.ShareStyle(shortcuts);
             await shortcuts.ShowDialog(this);
         }
         finally

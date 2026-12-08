@@ -42,7 +42,7 @@ function Invoke-BackdropPlayerJourney {
         systemPolicy = $null
         nativeBackdropObserved = $false
         fallbackVerified = $false
-        strengthVisible = $false
+        modeVisible = $false
         available = $false
         fallbackPreferences = @()
     }
@@ -64,7 +64,7 @@ function Invoke-BackdropPlayerJourney {
     $result.frostedGlass.status = $observed.status
     $result.frostedGlass.nativeBackdropObserved = $observed.nativeBackdropObserved
     $result.frostedGlass.fallbackVerified = $observed.fallbackVerified
-    $result.frostedGlass.strengthVisible = Test-BackdropStrengthPresent $window
+    $result.frostedGlass.modeVisible = Test-BackdropModePresent $window
     $result.frostedGlass.available = $available
     if ($available) {
         $result.frostedGlass.systemPolicy = Test-BackdropTransparencyPreference -ApplicationProcess $process `
@@ -76,9 +76,9 @@ function Invoke-BackdropPlayerJourney {
         Restart-BackdropPlayer 'saved-on' -CloseGesture CenterToEdge
         if (-not (Get-BackdropEnabledPreference $window)) { throw 'The saved on preference was lost at startup.' }
     } else {
-        Assert-BackdropStrengthUnavailable $window
+        Assert-BackdropModeUnavailable $window
         $result.frostedGlass.opaqueSurface = Assert-BackdropOpaqueSurface `
-            -EvidenceDirectory "$EvidenceDirectory/backdrop" -ExpectedColor '#171717' -Edge bottom -Dpi $observed.dpi
+            -EvidenceDirectory "$EvidenceDirectory/backdrop" -ExpectedColor '#1E1E1E' -Edge bottom -Dpi $observed.dpi
         $result.frostedGlass.limitation = 'Native blur and its on/off performance remain unverified on this desktop.'
         foreach ($preferred in @($false, $true)) {
             $closeGesture = if ($preferred) { 'CenterToEdge' } else { 'EdgeToCenter' }

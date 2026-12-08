@@ -585,7 +585,7 @@ public sealed partial class MainWindowTests
     [AvaloniaFact]
     public void SettingsHoldsGlassControlsAndTheShortcuts()
     {
-        // A system restriction disables intensity while leaving the style choice available.
+        // A system restriction disables Glass mode while Normal stays available.
         using var session = new WindowSession(new RestrictedBackdropPolicy());
         session.Window.Width = session.Window.MinWidth;
         session.Window.Height = session.Window.MinHeight;
@@ -597,32 +597,32 @@ public sealed partial class MainWindowTests
         Click(button);
         var flyout = Assert.IsType<Flyout>(button.Flyout);
         Assert.True(flyout.IsOpen);
-        var frost = Control<Slider>(session.Window, "GlassStrengthSlider");
-        var style = Control<RadioButton>(session.Window, "GlassFrostedChoice");
-        var reason = Control<TextBlock>(session.Window, "FrostedGlassReason");
+        var glass = Control<RadioButton>(session.Window, "GlassModeChoice");
+        var normal = Control<RadioButton>(session.Window, "NormalModeChoice");
+        var reason = Control<TextBlock>(session.Window, "GlassModeReason");
         var shortcuts = Control<Button>(session.Window, "SettingsShortcutsButton");
-        foreach (var row in new Avalonia.Controls.Control[] { frost, reason, shortcuts })
+        foreach (var row in new Avalonia.Controls.Control[] { normal, glass, reason, shortcuts })
         {
             Assert.NotNull(TopLevel.GetTopLevel(row));
             Assert.True(row.IsVisible && row.GetVisualAncestors().All(ancestor => ancestor.IsVisible),
                 $"{row.Name} is hidden in Settings.");
             Assert.True(row.Bounds.Width > 0 && row.Bounds.Height > 0, $"{row.Name} has no usable bounds.");
         }
-        Assert.Equal("Glass strength", AutomationProperties.GetName(frost));
+        Assert.Equal("Glass mode", ControlAutomationPeer.CreatePeerForElement(glass)?.GetName());
         Assert.Equal("Keyboard shortcuts", AutomationProperties.GetName(shortcuts));
         // Settings rows are 36 tall, as in the shared settings panels; menus and the playlist keep their own heights.
         Assert.Equal(36, shortcuts.Bounds.Height, 1);
         Assert.Equal(36, Control<ToggleButton>(session.Window, "AdvancedButton").Bounds.Height, 1);
-        Assert.False(frost.IsEnabled);
+        Assert.False(glass.IsEnabled);
         Assert.Contains("contrast", reason.Text ?? "", StringComparison.OrdinalIgnoreCase);
-        Assert.True(style.IsEnabled);
-        Assert.True(style.IsFocused, "Opening Settings did not focus the selected glass style.");
+        Assert.True(normal.IsEnabled);
+        Assert.True(normal.IsFocused, "Opening Settings did not focus the available Normal choice.");
         Assert.True(session.Window.Backdrop.Preferred);
         // On Windows the flyout is a window of its own; the headless host keeps it in the window's overlay.
         // Either way every row lies inside the surface that shows it.
-        var popup = TopLevel.GetTopLevel(frost);
+        var popup = TopLevel.GetTopLevel(glass);
         Assert.NotNull(popup);
-        foreach (var row in new Avalonia.Controls.Control[] { frost, reason, shortcuts })
+        foreach (var row in new Avalonia.Controls.Control[] { normal, glass, reason, shortcuts })
         {
             var origin = row.TranslatePoint(default, popup);
             Assert.NotNull(origin);
@@ -865,15 +865,15 @@ public sealed partial class MainWindowTests
     }
 
     [AvaloniaFact]
-    public void SettingsAndTheIconChoiceStayReachableWhereFrostedGlassCannotWork()
+    public void SettingsAndTheIconChoiceStayReachableWhereGlassCannotWork()
     {
         using var session = new WindowSession(new UnsupportedBackdropPolicy(), new MemoryIconSettings());
         var window = session.Window;
         var flyout = OpenSettings(window);
         Assert.True(flyout.IsOpen);
-        Assert.True(Control<StackPanel>(window, "FrostedGlassGroup").IsVisible);
-        Assert.False(Control<Slider>(window, "GlassStrengthSlider").IsEnabled);
-        Assert.True(Control<RadioButton>(window, "GlassLiquidChoice").IsEnabled);
+        Assert.True(Control<StackPanel>(window, "GlassModeGroup").IsVisible);
+        Assert.False(Control<RadioButton>(window, "GlassModeChoice").IsEnabled);
+        Assert.True(Control<RadioButton>(window, "NormalModeChoice").IsEnabled);
         var advanced = Control<ToggleButton>(window, "AdvancedButton");
         Assert.True(advanced.IsEffectivelyVisible);
         Click(advanced);

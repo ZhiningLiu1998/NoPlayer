@@ -69,7 +69,7 @@
       <Setter Property="Opacity" Value="1" />
     </Style>
     <Style Selector="Slider.media /template/ RepeatButton /template/ Border#TrackBackground">
-      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="CornerRadius" Value="{StaticResource CapsuleCornerRadius}" />
     </Style>
     <Style Selector="TextBlock.time">
       <Setter Property="FontSize" Value="{StaticResource CaptionFontSize}" />
@@ -215,9 +215,9 @@
     <Style Selector="StackPanel#TransportButtons, StackPanel#LeftGroup">
       <Setter Property="Spacing" Value="8" />
     </Style>
-    <!-- Full-screen strip: flush with the screen edges, rounded only at the end of the fill. -->
+    <!-- Full-screen strip: a capsule as every track, its fill too. -->
     <Style Selector="ProgressBar.strip /template/ Border#PART_Indicator">
-      <Setter Property="CornerRadius" Value="0,1.5,1.5,0" />
+      <Setter Property="CornerRadius" Value="{StaticResource CapsuleCornerRadius}" />
     </Style>
 
     <!-- Narrow windows: tighter margins and buttons; the volume slider yields to mute and arrow keys. -->
@@ -366,27 +366,18 @@
                 <Button.Flyout>
                   <Flyout Placement="TopEdgeAlignedLeft" FlyoutPresenterClasses="settings">
                     <StackPanel x:Name="SettingsPanel" Width="260" Spacing="12">
-                      <!-- Glass: the style, then its strength; 0 is off. -->
-                      <StackPanel x:Name="FrostedGlassGroup">
-                        <Grid Classes="settingRow" ColumnDefinitions="*,Auto">
-                          <TextBlock Text="Glass" />
-                          <Border Grid.Column="1" Classes="segments" AutomationProperties.Name="Glass">
-                            <StackPanel Orientation="Horizontal" Spacing="2">
-                              <RadioButton x:Name="GlassFrostedChoice" Theme="{StaticResource NoSegment}" GroupName="GlassStyle"
-                                           Content="Frosted" />
-                              <RadioButton x:Name="GlassLiquidChoice" Theme="{StaticResource NoSegment}" GroupName="GlassStyle"
-                                           Content="Liquid" />
-                            </StackPanel>
-                          </Border>
-                        </Grid>
-                        <Grid x:Name="GlassStrengthRow" Classes="settingRow" ColumnDefinitions="*,Auto,Auto"
-                              IsEnabled="{Binding #GlassStrengthSlider.IsEnabled}">
-                          <TextBlock Text="Strength" />
-                          <Slider x:Name="GlassStrengthSlider" Grid.Column="1" Classes="setting" Minimum="0" Maximum="100"
-                                  SmallChange="5" LargeChange="10" TickFrequency="1" IsSnapToTickEnabled="True" />
-                          <TextBlock x:Name="GlassStrengthReading" Grid.Column="2" Classes="reading" />
-                        </Grid>
-                        <TextBlock x:Name="FrostedGlassReason" Classes="settingNote" />
+                      <!-- The window's material: Normal or Glass mode, the two halves of one row. -->
+                      <StackPanel x:Name="GlassModeGroup">
+                        <Border Classes="segments wide" AutomationProperties.Name="Material">
+                          <Grid ColumnDefinitions="*,2,*">
+                            <RadioButton x:Name="NormalModeChoice" Theme="{StaticResource NoSegment}" GroupName="GlassMode"
+                                         Content="Normal" AutomationProperties.AutomationId="NormalModeChoice" />
+                            <RadioButton x:Name="GlassModeChoice" Grid.Column="2" Theme="{StaticResource NoSegment}"
+                                         GroupName="GlassMode" Content="Glass mode"
+                                         AutomationProperties.AutomationId="GlassModeChoice" />
+                          </Grid>
+                        </Border>
+                        <TextBlock x:Name="GlassModeReason" Classes="settingNote" />
                         <TextBlock x:Name="GlassSaveError" Classes="settingNote critical" IsVisible="False"
                                    Text="Couldn't save the glass setting" />
                       </StackPanel>
@@ -536,7 +527,7 @@
           </Grid>
         </Grid>
         <ProgressBar x:Name="ProgressStrip" Classes="strip" IsVisible="False" Height="3" MinHeight="3" VerticalAlignment="Bottom"
-                     Minimum="0" Maximum="1" CornerRadius="0" Background="{DynamicResource TrackBrush}"
+                     Minimum="0" Maximum="1" CornerRadius="{StaticResource CapsuleCornerRadius}" Background="{DynamicResource TrackBrush}"
                      Foreground="{DynamicResource AccentBrush}" AutomationProperties.Name="Playback progress" />
       </Panel>
     </Border>

@@ -440,6 +440,7 @@ try {
         $result['icons'] = Invoke-AppIconChecks -AutomationRoot $window -AppName NoPlayer `
             -EvidenceDirectory (Join-Path $EvidenceDirectory 'icons') `
             -CaptureWindow {param($name) Save-WindowImage $name | Out-Null}
+        $result['materialModes'] = Invoke-BackdropModeChecks -AutomationRoot $window -AppName NoPlayer -EvidenceDirectory $EvidenceDirectory
         Close-ApplicationCleanly
         $result.passed = $true
         return

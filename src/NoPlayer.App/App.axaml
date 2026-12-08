@@ -54,13 +54,8 @@
     <Style Selector="Button.transport">
       <Setter Property="Width" Value="36" />
       <Setter Property="Height" Value="36" />
-      <Setter Property="CornerRadius" Value="18" />
+      <Setter Property="CornerRadius" Value="{StaticResource CapsuleCornerRadius}" />
       <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
-      <Setter Property="FocusAdorner">
-        <FocusAdornerTemplate>
-          <Border Margin="-3" BorderThickness="2" CornerRadius="21" BorderBrush="{DynamicResource AccentBrush}" AdornerLayer.IsClipEnabled="False" />
-        </FocusAdornerTemplate>
-      </Setter>
     </Style>
     <Style Selector="Button.transport /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="Transparent" />
@@ -89,12 +84,6 @@
     <Style Selector="Button.transport.large">
       <Setter Property="Width" Value="44" />
       <Setter Property="Height" Value="44" />
-      <Setter Property="CornerRadius" Value="22" />
-      <Setter Property="FocusAdorner">
-        <FocusAdornerTemplate>
-          <Border Margin="-3" BorderThickness="2" CornerRadius="25" BorderBrush="{DynamicResource AccentBrush}" AdornerLayer.IsClipEnabled="False" />
-        </FocusAdornerTemplate>
-      </Setter>
     </Style>
     <Style Selector="Button.transport.large c|Icon">
       <Setter Property="Width" Value="28" />

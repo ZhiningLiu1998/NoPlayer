@@ -17,7 +17,7 @@ namespace NoPlayer.App.Tests;
 public sealed partial class MainWindowTests
 {
     [AvaloniaFact]
-    public void ClosingSettingsCommitsThePendingStrengthBeforeTheDebounce()
+    public void ChoosingAModeSavesItBeforeSettingsCloses()
     {
         var directory = System.IO.Directory.CreateTempSubdirectory("NoPlayer-glass-save-");
         try
@@ -25,12 +25,12 @@ public sealed partial class MainWindowTests
             var settings = new BackdropSettingsFile(Path.Combine(directory.FullName, "settings.json"));
             using var session = new WindowSession(backdropSettings: settings);
             var flyout = OpenSettings(session.Window);
-            // Deliver the value-change event directly; the headless host has no native backdrop.
-            Control<Slider>(session.Window, "GlassStrengthSlider").Value = 42;
             Assert.Null(settings.LoadIntensity());
+            Click(Control<RadioButton>(session.Window, "NormalModeChoice"));
+            Assert.Equal(0, settings.LoadIntensity());
             flyout.Hide();
             Flush();
-            Assert.Equal(42, settings.LoadIntensity());
+            Assert.Equal(0, settings.LoadIntensity());
         }
         finally { directory.Delete(recursive: true); }
     }

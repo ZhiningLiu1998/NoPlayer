@@ -19,14 +19,13 @@ It plays local files. There are no accounts, telemetry or ads.
   `%LOCALAPPDATA%\NoPlayer\history.json`.
 - Full screen, where the controls hide while a video plays and return when the pointer moves in the
   window, and a mini player that stays on top of other windows.
-- Glass on Windows 11 with a hardware graphics adapter: the window can show a blurred view of what is
-  behind it through one even layer that keeps text readable over any desktop; a video stays on black.
-  In **Settings** (the gear in the control bar), **Glass** is Frosted (the default) or Liquid, which
-  makes the buttons round, and **Strength** runs from Off (0) to 100, the default. G turns the glass off
-  and back on.
-  An earlier choice to turn it off, or a saved strength, is kept. Full screen is always solid. In high
-  contrast, with energy saver, in a remote session, when Windows transparency effects are off, and without
-  a hardware graphics adapter, the window stays solid, Strength is disabled and Settings says why.
+- Glass mode on Windows 11 with a hardware graphics adapter: the window shows a blurred view of what is
+  behind it through one fixed layer that keeps it dark and its text readable over any desktop; a video
+  stays on black. In **Settings** (the gear in the control bar), choose **Normal** or **Glass mode** (the
+  default); G switches between them. An earlier choice to turn the glass off is kept. Full screen is
+  always solid. In high contrast, with energy saver, in a remote session, when Windows transparency
+  effects are off, and without a hardware graphics adapter, the window stays solid, Glass mode is
+  disabled and Settings says why.
 - Three app icons: Simple (the default), Dot and Pixel. Choose one in **Settings** > **Advanced**; the window,
   the taskbar and the top row change at once, and the choice is kept for the next start. `NoPlayer.exe`
   and its shortcuts keep the Simple icon.
@@ -108,7 +107,7 @@ All checks run locally; there is no CI workflow.
    cancellation.
 
 These checks do not cover hardware (GPU) decoding, sound from a physical audio device, high-DPI scaling
-or multiple monitors. Without a hardware graphics adapter they only show that the frosted glass stays off;
+or multiple monitors. Without a hardware graphics adapter they only show that the glass stays off;
 how it looks and what it costs on Windows 11 hardware are not verified yet.
 
 Not supported: HDR passthrough, DRM-protected media and network streams.

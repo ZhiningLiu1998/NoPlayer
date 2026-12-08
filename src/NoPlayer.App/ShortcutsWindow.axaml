@@ -10,7 +10,7 @@
     <!-- A key: its fill alone, without an outline. -->
     <Style Selector="Border.key">
       <Setter Property="Background" Value="{DynamicResource FillSelectedBrush}" />
-      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="CornerRadius" Value="{StaticResource ControlCornerRadius}" />
       <Setter Property="MinWidth" Value="24" />
       <Setter Property="Height" Value="22" />
       <Setter Property="Padding" Value="6,0" />
