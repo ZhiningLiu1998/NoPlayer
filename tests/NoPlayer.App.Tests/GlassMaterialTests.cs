@@ -2,7 +2,9 @@ using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Presenters;
 using Avalonia.Headless.XUnit;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -15,6 +17,66 @@ namespace NoPlayer.App.Tests;
 
 public sealed class GlassMaterialTests
 {
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void PlaybackOrderHasAVisibleSelectedShapeWithoutHover(bool liquid)
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "NoPlayer order state " + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        var window = new MainWindow(new FakePlayerEngine(),
+            new PlaybackHistory(Path.Combine(directory, "history.json")), backdropPolicy: new Policy());
+        try
+        {
+            window.RequestedThemeVariant = ThemeVariant.Dark;
+            window.Show();
+            window.FindControl<ToggleButton>("PlaylistButton")!
+                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            window.Backdrop.Style = liquid ? GlassStyle.Liquid : GlassStyle.Frosted;
+            foreach (var strength in new[] { 0, 100 })
+            {
+                window.Backdrop.SetIntensity(strength, save: false);
+                if (strength != 0)
+                    typeof(TopLevel).GetMethod("HandleTransparencyLevelChanged",
+                        BindingFlags.Instance | BindingFlags.NonPublic)!
+                        .Invoke(window, [WindowTransparencyLevel.AcrylicBlur]);
+                Dispatcher.UIThread.RunJobs();
+                window.UpdateLayout();
+                foreach (var name in new[] { "ShuffleButton", "RepeatButton" })
+                {
+                    var button = window.FindControl<ToggleButton>(name)!;
+                    var presenter = Assert.Single(button.GetVisualDescendants().OfType<ContentPresenter>(),
+                        control => control.Name == "PART_ContentPresenter");
+                    Assert.True(button.IsVisible);
+                    Assert.False(button.IsChecked == true);
+                    var resting = Assert.IsAssignableFrom<ISolidColorBrush>(presenter.Background);
+                    Assert.Equal(0, resting.Color.A * resting.Opacity);
+                    button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Dispatcher.UIThread.RunJobs();
+                    Assert.True(button.IsChecked == true);
+                    Assert.False(button.IsPointerOver);
+                    var selected = Assert.IsAssignableFrom<ISolidColorBrush>(presenter.Background);
+                    Assert.True(selected.Color.A * selected.Opacity > 0,
+                        $"{name}, {strength}% glass: an enabled playback mode needs a visible selected shape, not only a hue change.");
+                    // Repeat moves through All and One before Off; Shuffle is simply On and Off.
+                    if (name == "RepeatButton")
+                        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Dispatcher.UIThread.RunJobs();
+                    Assert.False(button.IsChecked == true);
+                    resting = Assert.IsAssignableFrom<ISolidColorBrush>(presenter.Background);
+                    Assert.Equal(0, resting.Color.A * resting.Opacity);
+                }
+            }
+        }
+        finally
+        {
+            window.Close();
+            Dispatcher.UIThread.RunJobs();
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
     [AvaloniaTheory]
     [InlineData(false)]
     [InlineData(true)]
